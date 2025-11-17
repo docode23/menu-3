@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Illustrated Café - Artisan Menu</title>
+  <style>
+    /* Vintage illustrated menu design */
+    :root {
+      --cream: #f5f3f0;
+      --sage: #a8b5a0;
+      --coral: #e8a598;
+      --charcoal: #2c2c2c;
+      --gold: #d4af37;
+      --mint: #b8d4c7;
+      --warm-white: #fefcf8;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background-color: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.5;
+      font-size: 16px;
+    }
+    
+    /* Header with vintage styling */
+    .header {
+      background: linear-gradient(135deg, var(--sage), var(--mint));
+      padding: 2rem 1rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%23ffffff" opacity="0.1"/><circle cx="80" cy="30" r="1.5" fill="%23ffffff" opacity="0.1"/><circle cx="60" cy="70" r="2.5" fill="%23ffffff" opacity="0.1"/><circle cx="30" cy="80" r="1" fill="%23ffffff" opacity="0.1"/></svg>');
+      pointer-events: none;
+    }
+    
+    .menu-title {
+      background: var(--sage);
+      color: var(--charcoal);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      display: inline-block;
+      font-size: 2.5rem;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 1;
+    }
+    
+    .subtitle {
+      margin-top: 1rem;
+      font-style: italic;
+      color: var(--charcoal);
+      font-size: 1.1rem;
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    
+    /* Menu sections with illustration style */
+    .menu-section {
+      margin-bottom: 3rem;
+      background: var(--warm-white);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    
+    .section-header {
+      background: var(--charcoal);
+      color: var(--warm-white);
+      padding: 1.5rem;
+      position: relative;
+    }
+    
+    .section-title {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    
+    .section-description {
+      font-style: italic;
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+    
+    /* Menu layout with illustrations */
+    .menu-content {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      padding: 2rem;
+      align-items: center;
+    }
+    
+    .menu-list {
+      flex: 1;
+    }
+    
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 1rem 0;
+      border-bottom: 1px dotted #ccc;
+      transition: all 0.3s ease;
+    }
+    
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+    
+    .menu-item:hover {
+      background: linear-gradient(90deg, transparent, rgba(168, 181, 160, 0.1), transparent);
+      padding-left: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    
+    .item-info {
+      flex: 1;
+    }
+    
+    .item-name {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--charcoal);
+      margin-bottom: 0.3rem;
+    }
+    
+    .item-description {
+      font-size: 0.95rem;
+      color: #666;
+      font-style: italic;
+      line-height: 1.4;
+    }
+    
+    .item-price {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--charcoal);
+      margin-left: 1rem;
+    }
+    
+    /* Illustration containers */
+    .illustration {
+      width: 200px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    
+    /* SVG Illustrations */
+    .cocktail-glass {
+      width: 150px;
+      height: 150px;
+    }
+    
+    .coffee-cup {
+      width: 120px;
+      height: 120px;
+    }
+    
+    .juice-glass {
+      width: 130px;
+      height: 130px;
+    }
+    
+    .food-plate {
+      width: 160px;
+      height: 160px;
+    }
+    
+    /* Decorative elements */
+    .decoration {
+      position: absolute;
+      opacity: 0.3;
+    }
+    
+    .decoration-1 {
+      top: 10px;
+      right: 20px;
+      width: 30px;
+      height: 30px;
+      background: var(--coral);
+      border-radius: 50% 0 50% 0;
+      transform: rotate(45deg);
+    }
+    
+    .decoration-2 {
+      bottom: 15px;
+      left: 15px;
+      width: 20px;
+      height: 20px;
+      background: var(--sage);
+      border-radius: 50%;
+    }
+    
+    .decoration-3 {
+      top: 50%;
+      left: 10px;
+      width: 15px;
+      height: 40px;
+      background: var(--coral);
+      border-radius: 10px;
+      transform: rotate(15deg);
+    }
+    
+    /* Special items */
+    .special-item {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(168, 181, 160, 0.1));
+      border-left: 4px solid var(--gold);
+      padding: 1rem;
+      border-radius: 8px;
+      position: relative;
+    }
+    
+    .special-item::before {
+      content: "★ SIGNATURE ★";
+      position: absolute;
+      top: -8px;
+      left: 10px;
+      background: var(--gold);
+      color: var(--charcoal);
+      padding: 0.2rem 0.8rem;
+      border-radius: 15px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      .menu-content {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      
+      .illustration {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto;
+      }
+      
+      .cocktail-glass, .food-plate {
+        width: 100px;
+        height: 100px;
+      }
+      
+      .coffee-cup, .juice-glass {
+        width: 90px;
+        height: 90px;
+      }
+      
+      .menu-title {
+        font-size: 1.8rem;
+        padding: 0.8rem 1.5rem;
+      }
+      
+      .section-title {
+        font-size: 1.5rem;
+      }
+    }
+    
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+      }
+      
+      .menu-section {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1 class="menu-title">MENU</h1>
+    <p class="subtitle">Artisan Crafted • Fresh Daily • Since 1985</p>
+  </header>
+  
+  <main class="container">
+    <!-- Cocktails Section -->
+    <section class="menu-section">
+      <div class="section-header">
+        <h2 class="section-title">Cocktails</h2>
+        <p class="section-description">Handcrafted cocktails with premium spirits</p>
+        <div class="decoration decoration-1"></div>
+        <div class="decoration decoration-2"></div>
+      </div>
+      
+      <div class="menu-content">
+        <div class="menu-list">
+          <div class="menu-item special-item">
+            <div class="item-info">
+              <h3 class="item-name">Mojito</h3>
+              <p class="item-description">Fresh mint, lime, sugar, soda, premium white rum</p>
+            </div>
+            <span class="item-price">$12</span>
+          </div>
+          
+          <div class="menu-item">
+            <div class="item-info">
+              <h3 class="item-name">Margarita</h3>
+              <p class="item-description">Tequila, triple sec liqueur, fresh lime juice, salt rim</p>
+            </div>
+            <span class="item-price">$11</span>
+          </div>
+          
+          <div class="menu-item">
+            <div class="item-info">
+              <h3 class="item-name">Cosmopolitan</h3>
+              <p class="item-description">Vodka, blue curaçao liqueur, cranberry juice, lime</p>
+            </div>
+            <span class="item-price">$13</span>
+          </div>
+          
+          <div class="menu-item">
+            <div class="item-info">
+              <h3 class="item-name">Daiquiri</h3>
+              <p class="item-description">White rum, fresh lime juice, simple syrup</p>
+            </div>
+            <span class="item-price">$10</span>
+          </div>
+        </div>
+        
+        <div class="illustration">
+          <svg class="cocktail-glass" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Glass -->
+            <path d="M60 120 L60 140 Q60 150 70 150 L130 150 Q140 150 140 140 L140 120" stroke="#2c2c2c" stroke-width="3" fill="#e8f4f8"/>
+            <!-- Stem -->
+            <line x1="100" y1="150" x2="100" y2="170" stroke="#2c2c2c" stroke-width="3"/>
+            <!-- Base -->
+            <ellipse cx="100" cy="175" rx="25" ry="5" stroke="#2c2c2c" stroke-width="3" fill="#f5f3f0"/>
+            <!-- Liquid -->
+            <path d="M65 125 L65 140 Q65 145 70 145 L130 145 Q135 145 135 140 L135 125" fill="#a8b5a0" opacity="0.7"/>
+            <!-- Ice cubes -->
+            <rect x="80" y="130" width="8" height="8" fill="#ffffff" opacity="0.8" transform="rotate(15 84 134)"/>
+            <rect x="105" y="125" width="10" height="10" fill="#ffffff" opacity="0.8" transform="rotate(-10 110 130)"/>
+            <!-- Garnish - lime -->
+            <circle cx="120" cy="115" r="8" stroke="#2c2c2c" stroke-width="2" fill="#90EE90"/>
+            <line x1="115" y1="115" x2="125" y2="115" stroke="#2c2c2c" stroke-width="1"/>
+            <line x1="120" y1="110" x2="120" y2="120" stroke="#2c2c2c" stroke-width="1"/>
+            <!-- Straw -->
+            <line x1="90" y1="100" x2="85" y2="130" stroke="#e8a598" stroke-width="4"/>
+            <!-- Mint leaves -->
+            <ellipse cx="95" cy="110" rx="3" ry="8" fill="#90EE90" transform="rotate(20 95 110)"/>
+            <ellipse cx="105" cy="108" rx="3" ry="8" fill="#90EE90" transform="rotate(-15 105 108)"/>
+          </svg>
+          <div class="decoration decoration-3"></div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Non-Alcoholic Section -->
+    <section class="menu-section">
+      <div class="section-header">
+        <h2 class="section-title">Non-Alcoholic</h2>
+        <p class="section-description">Fresh juices and specialty beverages</p>
+      </div>
+      
+      <div class="menu-content">
+        <div class="menu-list">
+          <div class="menu-item">
+            <div class="item-info">
+              <h3 class="item-name">Fresh Orange Juice</h3>
+              <p class="item-description">Freshly squeezed Valencia oranges</p>
+            </div>
+            <span class="item-price">$6</span>
+          </div>
+          
+          <div class="menu-item special-item">
+            <div class="item-info">
+              <h3 class="item-name">Cherry Lemonade</h3>
+              <p class="item-description">Cherry juice, fresh lemon juice, sparkling soda</p>
+            </div>
+            <span class="item-price">$8</span>
+          </div>
+          
+          <div class="menu-item">
+            <div class="item-info">
+              <h3 class="item-name">Green Tea Mojito</h3>
+              <p class="item-description">Green tea, fresh mint, lime, sugar, soda water</p>
+            </div>
+            <span class="item-price">$7</span>
+          </div>
+        </div>
+        
+        <div class="illustration">
+          <svg class="juice-glass" viewBox="0 0 180 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Glass -->
+            <path d="M50 80 L50 160 Q50 170 60 170 L120 170 Q130 170 130 160 L130 80" stroke="#2c2c2c" stroke-width="3" fill="#f0f8ff"/>
+            <!-- Liquid -->
+            <path d="M55 90 L55 160 Q55 165 60 165 L120 165 Q125 165 125 160 L125 90" fill="#FFA500" opacity="0.8"/>
+            <!-- Ice -->
+            <rect x="70" y="110" width="12" height="12" fill="#ffffff" opacity="0.7" transform="rotate(20 76 116)"/>
+            <rect x="95" y="130" width="10" height="10" fill="#ffffff" opacity="0.7" transform="rotate(-15 100 135)"/>
+            <!-- Orange slice -->
+            <circle cx="110" cy="75" r="12" stroke="#2c2c2c" stroke-width="2" fill="#FFA500"/>
+            <line x1="98" y1="75" x2="122" y2="75" stroke="#2c2c2c" stroke-width="1"/>
+            <path d="M110 63 Q105 75 110 87 Q115 75 110 63" stroke="#2c2c2c" stroke-width="1" fill="none"/>
+            <!-- Straw -->
+            <line x1="85" y1="60" x2="80" y2="120" stroke="#e8a598" stroke-width="4"/>
+            <!-- Bubbles -->
+            <circle cx="75" cy="100" r="2" fill="#ffffff" opacity="0.6"/>
+            <circle cx="105" cy="95" r="1.5" fill="#ffffff" opacity="0.6"/>
+            <circle cx="90" cy="140" r="2.5" fill="#ffffff" opacity="0.6"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Coffee Section -->
+    <section class="menu-section">
+      <div class="section-header">
+        <h2 class="section-title">Coffee</h2>
+        <p class="section-description">Premium roasted coffee beans from around the world</p>
+        <div class="decoration decoration-2"></div>
+      </div>
+      
+      <div class="menu-content">
+        <div class="menu-list">
+          <div class="menu-item">
+            <div class="item-info">
+              <h3 class="item-name">Espresso</h3>
+              <p class="item-description">Strong and aromatic double shot espresso</p>
+            </div>
+            <span class="item-price">$4</span>
+          </div>
+          
+          <div class="menu-item">
+            <div class="item-info">
+              <h3 class="item-name">Cappuccino</h3>
+              <p class="item-description">Espresso with steamed milk and rich foam</p>
+            </div>
+            <span class="item-price">$6</span>
+          </div>
+          
+          <div class="menu-item special-item">
+            <div class="item-info">
+              <h3 class="item-name">Caramel Latte</h3>
+              <p class="item-description">Espresso with steamed milk, caramel syrup and foam art</p>
+            </div>
+            <span class="item-price">$7</span>
+          </div>
+          
+          <div class="menu-item">
+            <div class="item-info">
+              <h3 class="item-name">Americano</h3>
+              <p class="item-description">Espresso with hot water, served black or with cream</p>
+            </div>
+            <span class="item-price">$5</span>
+          </div>
+        </div>
+        
+        <div class="illustration">
+          <svg class="coffee-cup" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Saucer -->
+            <ellipse cx="80" cy="130" rx="45" ry="8" stroke="#2c2c2c" stroke-width="2" fill="#f5f3f0"/>
+            <!-- Cup -->
+            <path d="M45 70 L45 110 Q45 120 55 120 L105 120 Q115 120 115 110 L115 70" stroke="#2c2c2c" stroke-width="3" fill="#ffffff"/>
+            <!-- Handle -->
+            <path d="M115 85 Q130 85 130 100 Q130 115 115 115" stroke="#2c2c2c" stroke-width="3" fill="none"/>
+            <!-- Coffee -->
+            <path d="M50 75 L50 110 Q50 115 55 115 L105 115 Q110 115 110 110 L110 75" fill="#8B4513"/>
+            <!-- Foam/Cream -->
+            <ellipse cx="80" cy="70" rx="30" ry="8" fill="#F5DEB3"/>
+            <!-- Steam -->
+            <path d="M70 50 Q72 45 70 40 Q68 35 70 30" stroke="#cccccc" stroke-width="2" fill="none" opacity="0.7"/>
+            <path d="M80 55 Q82 50 80 45 Q78 40 80 35" stroke="#cccccc" stroke-width="2" fill="none" opacity="0.7"/>
+            <path d="M90 50 Q92 45 90 40 Q88 35 90 30" stroke="#cccccc" stroke-width="2" fill="none" opacity="0.7"/>
+            <!-- Coffee beans -->
+            <ellipse cx="25" cy="140" rx="3" ry="5" fill="#8B4513" transform="rotate(30 25 140)"/>
+            <line x1="25" y1="137" x2="25" y2="143" stroke="#654321" stroke-width="1"/>
+            <ellipse cx="35" cy="145" rx="3" ry="5" fill="#8B4513" transform="rotate(-20 35 145)"/>
+            <line x1="35" y1="142" x2="35" y2="148" stroke="#654321" stroke-width="1"/>
+            <ellipse cx="125" cy="145" rx="3" ry="5" fill="#8B4513" transform="rotate(45 125 145)"/>
+            <line x1="125" y1="142" x2="125" y2="148" stroke="#654321" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Food Section -->
+    <section class="menu-section">
+      <div class="section-header">
+        <h2 class="section-title">Light Bites</h2>
+        <p class="section-description">Fresh pastries and artisan sandwiches</p>
+        <div class="decoration decoration-1"></div>
+      </div>
+      
+      <div class="menu-content">
+        <div class="menu-list">
+          <div class="menu-item special-item">
+            <div class="item-info">
+              <h3 class="item-name">Avocado Toast</h3>
+              <p class="item-description">Sourdough bread, smashed avocado, cherry tomatoes, feta</p>
+            </div>
+            <span class="item-price">$14</span>
+          </div>
+          
+          <div class="menu-item">
+            <div class="item-info">
+              <h3 class="item-name">Croissant Sandwich</h3>
+              <p class="item-description">Buttery croissant with ham, cheese, and fresh greens</p>
+            </div>
+            <span class="item-price">$12</span>
+          </div>
+          
+          <div class="menu-item">
+            <div class="item-info">
+              <h3 class="item-name">Blueberry Muffin</h3>
+              <p class="item-description">Fresh baked with organic blueberries and lemon zest</p>
+            </div>
+            <span class="item-price">$6</span>
+          </div>
+          
+          <div class="menu-item">
+            <div class="item-info">
+              <h3 class="item-name">Quinoa Salad Bowl</h3>
+              <p class="item-description">Mixed greens, quinoa, roasted vegetables, tahini dressing</p>
+            </div>
+            <span class="item-price">$16</span>
+          </div>
+        </div>
+        
+        <div class="illustration">
+          <svg class="food-plate" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Plate -->
+            <circle cx="90" cy="90" r="70" stroke="#2c2c2c" stroke-width="3" fill="#ffffff"/>
+            <circle cx="90" cy="90" r="60" stroke="#cccccc" stroke-width="1" fill="none"/>
+            <!-- Toast -->
+            <rect x="60" y="70" width="60" height="40" rx="5" fill="#DEB887" stroke="#2c2c2c" stroke-width="2"/>
+            <!-- Avocado -->
+            <ellipse cx="75" cy="85" rx="15" ry="8" fill="#90EE90"/>
+            <ellipse cx="105" cy="90" rx="12" ry="6" fill="#90EE90"/>
+            <!-- Tomatoes -->
+            <circle cx="85" cy="75" r="4" fill="#FF6347"/>
+            <circle cx="100" cy="80" r="3" fill="#FF6347"/>
+            <circle cx="110" cy="95" r="4" fill="#FF6347"/>
+            <!-- Feta cheese -->
+            <rect x="70" y="95" width="8" height="6" fill="#F5F5DC" transform="rotate(15 74 98)"/>
+            <rect x="95" y="100" width="6" height="5" fill="#F5F5DC" transform="rotate(-10 98 102.5)"/>
+            <!-- Garnish -->
+            <path d="M65 65 Q70 60 75 65 Q70 70 65 65" fill="#228B22"/>
+            <path d="M115 105 Q120 100 125 105 Q120 110 115 105" fill="#228B22"/>
+            <!-- Fork -->
+            <line x1="40" y1="120" x2="45" y2="140" stroke="#C0C0C0" stroke-width="2"/>
+            <line x1="37" y1="118" x2="37" y2="125" stroke="#C0C0C0" stroke-width="1"/>
+            <line x1="40" y1="118" x2="40" y2="125" stroke="#C0C0C0" stroke-width="1"/>
+            <line x1="43" y1="118" x2="43" y2="125" stroke="#C0C0C0" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <script>
+    // Minimal JavaScript for smooth interactions
+    document.addEventListener('DOMContentLoaded', function() {
+      const menuItems = document.querySelectorAll('.menu-item');
+      
+      // Add click functionality to menu items
+      menuItems.forEach(item => {
+        item.addEventListener('click', function() {
+          const name = this.querySelector('.item-name').textContent;
+          const price = this.querySelector('.item-price').textContent;
+          
+          // Create a subtle notification
+          showNotification(`Added ${name} (${price}) to your order!`);
+          
+          // Visual feedback
+          this.style.transform = 'scale(0.98)';
+          setTimeout(() => {
+            this.style.transform = '';
+          }, 150);
+        });
+      });
+      
+      // Simple notification system
+      function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.textContent = message;
+        notification.style.cssText = `
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          background: var(--sage);
+          color: var(--charcoal);
+          padding: 1rem 1.5rem;
+          border-radius: 25px;
+          box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+          z-index: 1000;
+          transform: translateX(100%);
+          transition: transform 0.3s ease;
+          font-weight: bold;
+        `;
+        
+        document.body.appendChild(notification);
+        
+        setTimeout(() => {
+          notification.style.transform = 'translateX(0)';
+        }, 100);
+        
+        setTimeout(() => {
+          notification.style.transform = 'translateX(100%)';
+          setTimeout(() => {
+            if (notification.parentNode) {
+              notification.remove();
+            }
+          }, 300);
+        }, 3000);
+      }
+    });
+  </script>
+</body>
+</html>
